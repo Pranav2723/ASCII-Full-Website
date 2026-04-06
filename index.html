@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCII Registration Report</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- SheetJS for Excel Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation & Filters -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>ASCII Portal</h2>
+                <p>Report Dashboard</p>
+            </div>
+            
+            <div class="filter-section">
+                <h3>Filters</h3>
+                <!-- Filters will be populated here later based on your fields -->
+                <div class="filter-group">
+                    <label for="searchFilter">Search</label>
+                    <input type="text" id="searchFilter" placeholder="Search in records...">
+                </div>
+
+                <div id="dynamicFilters">
+                    <div class="filter-group" style="margin-top: 16px;">
+                        <label for="eventFilter">Event</label>
+                        <select id="eventFilter">
+                            <option value="">All Events</option>
+                            <option value="quiz">Quiz</option>
+                            <option value="chatbot">Chatbot</option>
+                            <option value="reverse_engineering">Reverse Engineering</option>
+                            <option value="volleyball">Volleyball</option>
+                            <option value="badminton">Badminton</option>
+                            <option value="chess">Chess</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group" id="deptFilterContainer" style="margin-top: 16px; display: none;">
+                        <label for="departmentFilter">Department</label>
+                        <select id="departmentFilter">
+                            <option value="">All Departments</option>
+                            <option value="Computer Engineering">Computer Engineering</option>
+                            <option value="IT">IT</option>
+                            <option value="ECE">ECE</option>
+                            <option value="AIDS">AIDS</option>
+                            <option value="CIVIL">CIVIL</option>
+                            <option value="CHEMICAL">CHEMICAL</option>
+                            <option value="MECHANICAL">MECHANICAL</option>
+                            <option value="INSTRU">INSTRU</option>
+                            <option value="ROBOTICS">ROBOTICS</option>
+                            <option value="E&TC">E&TC</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group" style="margin-top: 16px;">
+                        <label for="yearFilter">Year</label>
+                        <select id="yearFilter">
+                            <option value="">All Years</option>
+                            <option value="FE">First Year (FE)</option>
+                            <option value="SE">Second Year (SE)</option>
+                            <option value="TE">Third Year (TE)</option>
+                            <option value="BE">Final Year (BE)</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group" style="margin-top: 16px;">
+                        <label for="genderFilter">Gender</label>
+                        <select id="genderFilter">
+                            <option value="">Both</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" id="applyFiltersBtn">Apply Filters</button>
+                <button class="btn btn-secondary" id="resetFiltersBtn">Reset Filters</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-left">
+                    <h1 id="tableTitle">Registrations</h1>
+                    <p class="subtitle">Showing all records from the database</p>
+                </div>
+                <div class="header-right">
+                    <button id="exportExcelBtn" class="btn btn-success">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        Export to Excel
+                    </button>
+                </div>
+            </header>
+
+            <div class="table-container">
+                <div id="loadingIndicator" class="loading-state">
+                    Loading data from Firestore...
+                </div>
+                <table id="dataTable" class="hidden">
+                    <thead id="tableHead">
+                        <!-- Headers populated dynamically -->
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Rows populated dynamically -->
+                    </tbody>
+                </table>
+                <div id="emptyState" class="hidden empty-state">
+                    No records found matching the current criteria.
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase App & Firestore Config (Module) -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
